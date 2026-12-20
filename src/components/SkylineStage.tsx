@@ -1,3 +1,4 @@
+import { MarquisAtrium, MarquisDuskPoster } from '../art/MarquisArt'
 import { Cybertruck } from '../art/Cybertruck'
 import type { Offering } from '../data/offerings'
 
@@ -15,12 +16,12 @@ type Props = {
 }
 
 export function SkylineStage({ truck }: Props) {
-  const skylineSrc = `${import.meta.env.BASE_URL}atlanta-skyline.jpg`
-
   return (
     <div className="skyline-stage" aria-hidden="true">
-      <img className="skyline-photo" src={skylineSrc} alt="" />
+      <MarquisDuskPoster className="skyline-poster" />
+      <MarquisAtrium className="atrium-veil" />
       <div className="skyline-scrim" />
+      <div className="vinyl-grain" />
       {truck ? (
         <div
           key={truck.runId}

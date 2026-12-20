@@ -1,4 +1,4 @@
-import { PedestrianBridge } from '../art/BeltlineArt'
+import { MarquisAtrium } from '../art/MarquisArt'
 
 export function Footer() {
   return (
@@ -13,12 +13,11 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <PedestrianBridge />
+          <MarquisAtrium className="footer-atrium" title="Marriott Marquis atrium motif" />
           <p>
             Start with a form on this site. Members receive a secure payment
             link by email. Card numbers are never collected here.
           </p>
-          <p className="photo-credit">Skyline photo: Jami430, CC BY-SA 4.0</p>
         </div>
       </div>
     </footer>

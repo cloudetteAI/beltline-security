@@ -24,7 +24,7 @@ Pushes to `main` (and manual `workflow_dispatch` runs) deploy `dist/` through `.
 
 Offering pages use hash routes such as `#/offerings/smb-training`, so GitHub Pages subpath hosting never 404s on refresh.
 
-Skyline photo: Jami430, CC BY-SA 4.0.
+The homepage backdrop is original illustrated poster art of the Atlanta Marriott Marquis at dusk, with a ribbed atrium motif in lower sections and offering pages.
 
 Live site: [https://cloudetteai.github.io/beltline-security/](https://cloudetteai.github.io/beltline-security/)
 
