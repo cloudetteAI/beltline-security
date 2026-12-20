@@ -290,6 +290,8 @@ a:hover {
 
 .nav-toggle {
   display: none;
+  min-width: 44px;
+  min-height: 44px;
   border: 2px solid var(--ink);
   background: var(--ink);
   color: var(--gold);
@@ -300,6 +302,17 @@ a:hover {
   padding: 8px 16px;
   cursor: pointer;
   box-shadow: var(--shadow-soft);
+  white-space: nowrap;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+  background: #2a2b2e;
+}
+
+.nav-toggle:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .nav-mobile {
@@ -308,7 +321,9 @@ a:hover {
 }
 
 .nav-mobile a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
   padding: 12px 14px;
   margin-top: 8px;
   background: var(--paper);
@@ -318,6 +333,12 @@ a:hover {
   color: var(--ink);
   font-weight: 700;
   box-shadow: var(--shadow-soft);
+}
+
+.nav-mobile a:hover,
+.nav-mobile a:focus-visible {
+  background: var(--gold);
+  color: var(--ink);
 }
 
 .section,
@@ -428,6 +449,11 @@ a:hover {
 .btn:hover {
   background: var(--gold-deep);
   color: var(--ink);
+}
+
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .btn-secondary {
@@ -545,10 +571,23 @@ a:hover {
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
+button.card,
+a.card {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
 .card-interactive:hover,
 .card-interactive:focus-visible {
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--ink);
+  color: inherit;
+}
+
+.card-interactive:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .detail-hint {
@@ -680,6 +719,19 @@ textarea {
   color: var(--ink);
   font: inherit;
   padding: 10px 12px;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"],
+fieldset[aria-invalid="true"] {
+  border-color: var(--brick);
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  box-shadow: 3px 3px 0 var(--brick);
 }
 
 textarea {
@@ -870,6 +922,14 @@ dialog.magnify::backdrop {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+.offering-card:hover,
+.offering-card:focus-visible {
+  color: inherit;
 }
 
 .offering-card .kicker,
@@ -906,21 +966,9 @@ dialog.magnify::backdrop {
   padding-top: 8px;
 }
 
-.offering-hint {
-  margin: 0;
-  padding: 5px 8px;
-  border: 1px solid var(--ink);
-  background: var(--paper-2);
-  color: var(--ink-soft);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .explore-link {
-  align-self: center;
+  align-self: flex-start;
+  pointer-events: none;
 }
 
 .offering-page h1 {
@@ -929,7 +977,7 @@ dialog.magnify::backdrop {
 
 .offering-subnav {
   position: sticky;
-  top: 83px;
+  top: 85px;
   z-index: 30;
   background: rgba(251, 248, 241, 0.94);
   backdrop-filter: blur(16px);
@@ -942,12 +990,14 @@ dialog.magnify::backdrop {
   justify-content: space-between;
   gap: 16px;
   min-height: 56px;
+  padding: 6px 0;
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  padding: 4px 0;
   font-weight: 700;
   text-decoration: none;
 }
@@ -958,6 +1008,12 @@ dialog.magnify::backdrop {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.offering-page .section,
+.offering-page .offering-hero {
+  scroll-margin-top: 156px;
 }
 
 .price-badge {
@@ -1040,6 +1096,10 @@ dialog.magnify::backdrop {
     display: block;
   }
 
+  .nav-mobile[hidden] {
+    display: none;
+  }
+
   .header-inner {
     min-height: 68px;
   }
@@ -1051,6 +1111,16 @@ dialog.magnify::backdrop {
 
   .brand-name {
     font-size: 1.22rem;
+  }
+
+  .brand-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .nav-toggle {
+    flex: 0 0 auto;
   }
 
   .hero h1 {
@@ -1065,12 +1135,24 @@ dialog.magnify::backdrop {
   }
 
   .offering-subnav {
-    top: 75px;
+    top: 77px;
   }
 
   .offering-subnav-inner {
     display: grid;
     grid-template-columns: 1fr;
+    gap: 0;
+    padding: 4px 0 8px;
+  }
+
+  .offering-page .section,
+  .offering-page .offering-hero {
+    scroll-margin-top: 168px;
+  }
+
+  .offering-card,
+  .card-interactive {
+    min-height: 44px;
   }
 
   .cybertruck-run {
@@ -1088,7 +1170,10 @@ dialog.magnify::backdrop {
   }
 
   .btn:hover,
-  .card-interactive:hover {
+  .btn:active,
+  .card-interactive:hover,
+  .card-interactive:active,
+  .nav-toggle:active {
     transform: none;
   }
 

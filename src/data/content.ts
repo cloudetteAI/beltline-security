@@ -52,25 +52,11 @@ export const SESSION_OPTIONS: Array<{
   summary: string
 }> = [
   {
-    id: 'free-senior',
-    title: 'Free 30-Minute Senior Cyber Check-In (65+)',
-    badge: 'First check-in free',
-    summary:
-      'Complimentary 30-minute check-in for adults 65+, with optional paid follow-up sessions. A family member can book it.',
-  },
-  {
-    id: 'paid-followup',
-    title: 'Paid Follow-Up Cyber Session',
-    badge: 'Paid follow-up',
-    summary:
-      'If the free check-in helped and you want more time, we schedule a paid follow-up. We confirm the rate before anything is booked.',
-  },
-  {
-    id: 'paid-ai',
-    title: 'Paid 1-on-1 Personal AI & Cyber Coaching',
+    id: 'paid-coaching',
+    title: 'Paid 1-on-1 Personal Cybersecurity & AI Coaching',
     badge: '$75–$125 / session',
     summary:
-      'Plain-English help with AI tools, newsbots, and Grok — in person, by phone, or by video. $75–$125 per session, confirmed before we lock the time.',
+      'Dedicated personal help with everyday scams, online banking, passwords, AI tools, newsbots, and Grok — in person, by phone, or by video. $75–$125 per session, confirmed before we lock the time.',
   },
 ]
 
@@ -210,16 +196,16 @@ export const STAFF_BRIEF_CARDS: MagnifyItem[] = [
 
 export const SCRIPT_PREVIEW: MagnifyItem = {
   id: 'script',
-  kicker: '30-minute check-in script',
-  title: 'What the free senior check-in covers',
+  kicker: '1-on-1 coaching',
+  title: 'What a paid coaching session covers',
   body: [
     'Scam texts and calls: how to pause, how to check, and when to hang up.',
     'Fake AI voice and grandparent scams: why a familiar voice is no longer proof.',
     'Safe online banking: what your bank will never ask, and how to log in without using a texted link.',
     'Password basics: one strong password per important account, and why writing them down in a safe place can be smarter than reusing "Atlanta123."',
-    'The complimentary check-in is 30 minutes. It is a friendly introduction. If you want more time after that, follow-up sessions are paid.',
+    'AI tools, newsbots, and Grok: what to try, what never to paste, and how to spot AI-written scams.',
   ],
-  footer: 'Family members can sit in or book the check-in for a loved one.',
+  footer: 'Family members can sit in or book a session for a loved one.',
 }
 
 export const SCHOOLS = [

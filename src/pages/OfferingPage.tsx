@@ -145,8 +145,8 @@ export function OfferingPage({ offering }: Props) {
               <p>
                 Open the official program pages above. Beltline Security does not
                 run those classrooms. If you want neighborhood Cyber 101 + AI
-                training instead, request a workshop or start with the free
-                senior check-in.
+                training instead, request a workshop or book a 1-on-1 coaching
+                session.
               </p>
               <div className="section-actions">
                 <a className="btn" href="#/offerings/workshops-specialists">

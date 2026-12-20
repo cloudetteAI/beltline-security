@@ -14,7 +14,7 @@ export function Services({ onHover, onLeave }: Props) {
           <p className="kicker">Offerings</p>
           <h2>Pick the help that fits</h2>
           <p className="section-intro">
-            Open any offering for the full page, pricing, and next step.
+            Tap or click any offering card for the full page, pricing, and next step.
           </p>
         </div>
         <div className="card-grid card-grid-3">

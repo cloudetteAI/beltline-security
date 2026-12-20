@@ -8,14 +8,10 @@ type Props = {
 }
 
 export function OfferingCard({ offering, onHover, onLeave }: Props) {
-  function openPage() {
-    window.location.hash = offeringHref(offering.slug)
-  }
-
   return (
-    <article
+    <a
       className="card card-interactive offering-card"
-      tabIndex={0}
+      href={offeringHref(offering.slug)}
       data-offering={offering.slug}
       onMouseEnter={() => onHover(offering)}
       onMouseLeave={onLeave}
@@ -25,18 +21,14 @@ export function OfferingCard({ offering, onHover, onLeave }: Props) {
           onLeave()
         }
       }}
-      onDoubleClick={openPage}
     >
       <p className="kicker">{offering.kicker}</p>
       <h3>{offering.title}</h3>
       <p>{offering.summary}</p>
       <p className="offering-price">{offering.priceBadge}</p>
       <div className="offering-footer">
-        <a className="btn explore-link" href={offeringHref(offering.slug)}>
-          Explore →
-        </a>
-        <p className="offering-hint">Double-click card</p>
+        <span className="btn explore-link">Explore →</span>
       </div>
-    </article>
+    </a>
   )
 }
