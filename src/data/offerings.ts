@@ -40,7 +40,7 @@ export const OFFERINGS: Offering[] = [
     summary:
       'A structured program built around your Atlanta shop: computers, payments, staff, and the scams that actually hit that kind of work. Tailored to your team size, tools, and workflows—complete the short intake for a custom proposal.',
     priceBadge: 'Custom pricing',
-    truck: { direction: 'ltr', lane: 28, durationMs: 7200 },
+    truck: { direction: 'ltr', lane: 22, durationMs: 7200 },
     deliverables: [
       {
         title: 'Shop-specific intake',
@@ -89,7 +89,7 @@ export const OFFERINGS: Offering[] = [
     summary:
       'Keep the whole team current. $99/month or $990/year for teams up to 25 staff. Larger teams: $199/month. Each month you get a kit you can forward, print, huddle on, and keep on file.',
     priceBadge: '$99 / month',
-    truck: { direction: 'rtl', lane: 29, durationMs: 6400 },
+    truck: { direction: 'rtl', lane: 23, durationMs: 6400 },
     deliverables: [
       {
         title: 'Monthly Staff Newsletter',
@@ -135,7 +135,7 @@ export const OFFERINGS: Offering[] = [
     summary:
       'A personal membership for Atlanta families and residents. Local scam alerts, weekly plain-English cyber and AI news, and an email Q&A line. Gift a Membership for a parent or grandparent.',
     priceBadge: '$10 / month',
-    truck: { direction: 'ltr', lane: 28, durationMs: 8000 },
+    truck: { direction: 'ltr', lane: 22, durationMs: 8000 },
     deliverables: [
       {
         title: 'Local scam alerts',
@@ -179,7 +179,7 @@ export const OFFERINGS: Offering[] = [
     summary:
       'Complimentary 30-minute check-in for adults 65+, with optional paid follow-up sessions. Paid 1-on-1 Personal AI & Cyber Coaching is also available, with plain-English help on AI tools, newsbots, and Grok.',
     priceBadge: 'Free 30-min · $75–$125 coaching',
-    truck: { direction: 'rtl', lane: 29, durationMs: 7000 },
+    truck: { direction: 'rtl', lane: 23, durationMs: 7000 },
     deliverables: [
       {
         title: 'Free 30-Minute Senior Cyber Check-In',
@@ -226,7 +226,7 @@ export const OFFERINGS: Offering[] = [
     summary:
       'In-person Cyber 101 + AI workshops for churches, HOAs, senior centers, salons and barbershops, and neighborhood groups. About $750 for a standard session, $750–$1,500 flat depending on the room. Certified Beltline Specialists lead those workshops.',
     priceBadge: '~$750 in-person',
-    truck: { direction: 'ltr', lane: 28, durationMs: 7600 },
+    truck: { direction: 'ltr', lane: 22, durationMs: 7600 },
     deliverables: [
       {
         title: 'In-person Cyber 101 + AI workshop',
@@ -273,7 +273,7 @@ export const OFFERINGS: Offering[] = [
     summary:
       'If you want a classroom, a certificate, or a degree path, start with these verified Atlanta and Georgia programs: Per Scholas Atlanta, Atlanta Technical College, Kennesaw State University CPE, and the Georgia Cybersecurity Degree Directory.',
     priceBadge: 'Public program links',
-    truck: { direction: 'rtl', lane: 29, durationMs: 6800 },
+    truck: { direction: 'rtl', lane: 23, durationMs: 6800 },
     deliverables: [
       {
         title: 'Per Scholas Atlanta',
