@@ -35,7 +35,7 @@ export function OfferingCard({ offering, onHover, onLeave }: Props) {
         <a className="btn explore-link" href={offeringHref(offering.slug)}>
           Explore →
         </a>
-        <p className="offering-hint">Double-click card or tap Explore →</p>
+        <p className="offering-hint">Double-click card</p>
       </div>
     </article>
   )

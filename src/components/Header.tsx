@@ -16,6 +16,7 @@ export function Header({ offeringPage = false }: Props) {
 
   return (
     <header className="site-header">
+      <div className="marta-stripe" aria-hidden="true" />
       <div className="header-inner">
         <a className="brand" href={offeringPage ? homeHref('top') : '#top'}>
           <TrailMark className="brand-mark" />

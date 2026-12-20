@@ -17,6 +17,7 @@ export function OfferingPage({ offering }: Props) {
   return (
     <div className="offering-page">
       <div className="offering-subnav">
+        <div className="marta-stripe" aria-hidden="true" />
         <div className="wrap offering-subnav-inner">
           <a className="back-link" href={homeHref('services')}>
             ← Back to all offerings

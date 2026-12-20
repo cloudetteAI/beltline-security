@@ -30,6 +30,7 @@ export default function App() {
       setRoute(next)
       if (next.name === 'offering') {
         window.scrollTo(0, 0)
+        setTruck(null)
         return
       }
       if (next.anchor) {

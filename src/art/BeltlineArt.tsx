@@ -6,16 +6,16 @@ type ArtProps = {
 export function TrailMark({ className, title = 'BeltLine trail mark' }: ArtProps) {
   return (
     <svg className={className} viewBox="0 0 120 120" role="img" aria-label={title}>
-      <circle cx="60" cy="60" r="56" fill="#12201c" />
-      <circle cx="60" cy="60" r="48" fill="none" stroke="#0f6b5c" strokeWidth="4" />
+      <circle cx="60" cy="60" r="56" fill="#111214" />
+      <circle cx="60" cy="60" r="48" fill="none" stroke="#f5b82e" strokeWidth="4" />
       <path
         d="M18 78c16-28 28-10 42-30 10-14 22-18 42-12"
         fill="none"
-        stroke="#f7faf8"
+        stroke="#fbf8f1"
         strokeWidth="6"
         strokeLinecap="round"
       />
-      <path d="M22 90h76" stroke="#d7efe9" strokeWidth="5" strokeLinecap="round" />
+      <path d="M22 90h76" stroke="#c24b32" strokeWidth="5" strokeLinecap="round" />
     </svg>
   )
 }
@@ -37,7 +37,7 @@ export function KrogTunnel({ className, title = 'Illustrated Krog Street Tunnel'
         y="118"
         textAnchor="middle"
         fill="#fbf2d8"
-        fontFamily="Outfit, Segoe UI, sans-serif"
+        fontFamily="Anton, Impact, sans-serif"
         fontSize="28"
         letterSpacing="3"
       >
