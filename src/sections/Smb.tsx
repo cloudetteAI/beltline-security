@@ -1,5 +1,4 @@
 import { STAFF_BRIEF_CARDS } from '../data/content'
-import { FlipFactCard } from '../components/FlipFactCard'
 import { FlyerCard } from '../components/FlyerCard'
 import { SmbIntakeForm } from '../components/forms/SmbIntakeForm'
 import { StaffBriefForm } from '../components/forms/StaffBriefForm'
@@ -48,20 +47,16 @@ export function Smb({ onOpen }: Props) {
             </p>
           </div>
           <div className="plan-grid">
-            <FlipFactCard flipLabel="Flip for a cyber fact" className="info-flip">
-              <article className="card plan-card">
-                <p className="kicker">Up to 25 staff</p>
-                <p className="price-tag">$99 / month</p>
-                <p>or $990 / year · 2 months free</p>
-              </article>
-            </FlipFactCard>
-            <FlipFactCard flipLabel="Flip for a cyber fact" className="info-flip">
-              <article className="card plan-card">
-                <p className="kicker">Larger teams</p>
-                <p className="price-tag">$199 / month</p>
-                <p>Same monthly kit for shops with more than 25 staff.</p>
-              </article>
-            </FlipFactCard>
+            <article className="card plan-card">
+              <p className="kicker">Up to 25 staff</p>
+              <p className="price-tag">$99 / month</p>
+              <p>or $990 / year · 2 months free</p>
+            </article>
+            <article className="card plan-card">
+              <p className="kicker">Larger teams</p>
+              <p className="price-tag">$199 / month</p>
+              <p>Same monthly kit for shops with more than 25 staff.</p>
+            </article>
           </div>
           <div className="card-grid">
             {STAFF_BRIEF_CARDS.map((item) => (

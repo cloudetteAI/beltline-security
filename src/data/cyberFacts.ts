@@ -419,13 +419,3 @@ export const CYBER_FACTS: CyberFact[] = [
   },
 ]
 
-export const STARTER_FACT_IDS = [
-  'gift-card-payments',
-  'caller-id-spoof',
-  'six-digit-codes',
-  'ai-voice-clone',
-] as const
-
-export function getCyberFact(id: string): CyberFact | undefined {
-  return CYBER_FACTS.find((fact) => fact.id === id)
-}
