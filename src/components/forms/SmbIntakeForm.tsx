@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { NEIGHBORHOODS, TRAINING_FOCUS } from '../../data/content'
-import { focusFirstInvalid } from '../../lib/formFocus'
+import { focusFirstInvalid, revealConfirm } from '../../lib/formFocus'
 import { saveSubmission, STORAGE_KEYS } from '../../lib/storage'
 import {
   formatPhone,
@@ -82,6 +82,7 @@ export function SmbIntakeForm() {
     const payload = { ...values, phone: formatPhone(values.phone) }
     saveSubmission(STORAGE_KEYS.smb, payload)
     setSubmitted(payload)
+    revealConfirm()
   }
 
   if (submitted) {

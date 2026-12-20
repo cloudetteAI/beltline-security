@@ -1,5 +1,3 @@
-import { MarquisAtrium } from '../art/MarquisArt'
-
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -13,10 +11,13 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <MarquisAtrium className="footer-atrium" title="Marriott Marquis atrium motif" />
           <p>
             Start with a form on this site. Members receive a secure payment
             link by email. Card numbers are never collected here.
+          </p>
+          <p>
+            Paid 1-on-1 coaching is $75–$125 per session. The rate is confirmed
+            before the time is locked in.
           </p>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { NEIGHBORHOODS, NETWORK_PLANS, NETWORK_TOPICS } from '../../data/content'
-import { focusFirstInvalid } from '../../lib/formFocus'
+import { focusFirstInvalid, revealConfirm } from '../../lib/formFocus'
 import { saveSubmission, STORAGE_KEYS } from '../../lib/storage'
 import { isEmail, isZip, requiredText } from '../../lib/validation'
 import type { FieldErrors, NetworkJoin, NetworkPlan } from '../../types'
@@ -62,6 +62,7 @@ export function NetworkJoinForm() {
     }
     saveSubmission(STORAGE_KEYS.network, values)
     setSubmitted(values)
+    revealConfirm()
   }
 
   if (submitted) {

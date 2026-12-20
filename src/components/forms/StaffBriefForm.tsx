@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { NEIGHBORHOODS, STAFF_BRIEF_PLANS } from '../../data/content'
-import { focusFirstInvalid } from '../../lib/formFocus'
+import { focusFirstInvalid, revealConfirm } from '../../lib/formFocus'
 import { saveSubmission, STORAGE_KEYS } from '../../lib/storage'
 import { formatPhone, isEmail, isPhone, isPositiveInt, requiredText } from '../../lib/validation'
 import type { FieldErrors, StaffBriefJoin, StaffBriefPlan } from '../../types'
@@ -54,6 +54,7 @@ export function StaffBriefForm() {
     const payload = { ...values, phone: formatPhone(values.phone) }
     saveSubmission(STORAGE_KEYS.staffBrief, payload)
     setSubmitted(payload)
+    revealConfirm()
   }
 
   if (submitted) {
