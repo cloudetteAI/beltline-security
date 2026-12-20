@@ -563,22 +563,41 @@ a:hover {
   list-style: none;
   display: grid;
   gap: 12px;
-  counter-reset: cyber-fact;
 }
 
-.cyber-facts-list li {
+.hero-fact-tile {
+  min-width: 0;
+}
+
+.hero-fact-front,
+.hero-fact-back {
   display: grid;
+  align-content: start;
   gap: 4px;
+  width: 100%;
+  min-height: 100%;
   padding: 10px 12px 10px 42px;
   position: relative;
   background: rgba(255, 244, 214, 0.72);
   border: 1px solid rgba(140, 35, 68, 0.18);
   border-radius: var(--radius-sm);
-  counter-increment: cyber-fact;
+  text-align: left;
+  color: inherit;
+  font: inherit;
 }
 
-.cyber-facts-list li::before {
-  content: counter(cyber-fact);
+.hero-fact-front {
+  cursor: pointer;
+}
+
+.hero-fact-back {
+  padding: 12px;
+  background: linear-gradient(160deg, var(--maroon), var(--violet));
+  border-color: rgba(247, 181, 56, 0.45);
+  color: var(--cream);
+}
+
+.hero-fact-number {
   position: absolute;
   left: 12px;
   top: 12px;
@@ -593,18 +612,183 @@ a:hover {
   place-items: center;
 }
 
-.cyber-facts-list strong {
+.hero-fact-front strong {
   display: block;
   color: var(--violet);
   font-size: 0.98rem;
   line-height: 1.3;
 }
 
-.cyber-facts-list span {
+.hero-fact-front span:last-child {
   display: block;
   color: var(--ink-soft);
   font-size: 0.92rem;
   line-height: 1.45;
+}
+
+.flip-card-control,
+.flip-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid rgba(247, 181, 56, 0.7);
+  border-radius: 999px;
+  background: var(--maroon);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.flip-card-control {
+  margin-top: 14px;
+}
+
+.flip-card-control:hover,
+.flip-chip:hover,
+.flip-card-control:focus-visible,
+.flip-chip:focus-visible {
+  background: var(--amber);
+  color: var(--violet);
+  border-color: var(--amber);
+}
+
+.flip-scene {
+  position: relative;
+  min-width: 0;
+  perspective: 1200px;
+}
+
+.flip-inner {
+  display: grid;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-front {
+  position: relative;
+  z-index: 1;
+}
+
+.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.flip-inner.is-flipped .flip-front {
+  position: absolute;
+  inset: 0;
+}
+
+.flip-inner.is-flipped .flip-back {
+  position: relative;
+  inset: auto;
+}
+
+.card-grid > .flip-scene,
+.plan-grid > .flip-scene,
+.hero-side > .flip-scene,
+.split > .flip-scene {
+  align-self: stretch;
+}
+
+.flip-scene {
+  display: grid;
+}
+
+.flip-scene .flip-inner {
+  min-height: 100%;
+}
+
+.flip-scene .flip-front,
+.flip-scene .card,
+.flip-scene .offering-card,
+.flip-back-card {
+  min-height: 100%;
+}
+
+.flip-chip {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  box-shadow: 0 8px 18px rgba(43, 19, 66, 0.22);
+}
+
+.offering-flip .offering-card,
+.info-flip .card {
+  padding-top: 58px;
+}
+
+.info-flip-spaced {
+  margin-top: 28px;
+}
+
+.flip-back-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 100%;
+  background: linear-gradient(165deg, #3a1028, var(--violet) 58%, #1b0d2c);
+  color: var(--cream);
+  border-color: rgba(247, 181, 56, 0.5);
+}
+
+.flip-back-card .kicker,
+.hero-fact-back .kicker {
+  background: var(--amber);
+  color: var(--violet);
+  border-color: var(--amber);
+}
+
+.flip-back-card h3,
+.hero-fact-back h3 {
+  color: var(--amber);
+}
+
+.flip-back-card p,
+.hero-fact-back p,
+.hero-fact-back .cyber-fact-face p {
+  color: var(--cream);
+}
+
+.cyber-fact-face h3 {
+  margin-bottom: 8px;
+}
+
+.flip-back-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-fact-back .flip-back-actions .btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+}
+
+.flip-inner.is-flipped .flip-front,
+.flip-inner:not(.is-flipped) .flip-back {
+  pointer-events: none;
 }
 
 .section {
@@ -1294,6 +1478,16 @@ dialog.magnify::backdrop {
     min-height: 44px;
   }
 
+  .flip-chip {
+    top: 12px;
+    right: 12px;
+  }
+
+  .offering-flip .offering-card,
+  .info-flip .card {
+    padding-top: 62px;
+  }
+
   .cybertruck-run {
     width: min(280px, 70vw);
   }
@@ -1322,5 +1516,31 @@ dialog.magnify::backdrop {
 
   .cybertruck-run {
     display: none;
+  }
+
+  .flip-inner {
+    transition: none;
+    transform: none !important;
+  }
+
+  .flip-face {
+    transition: opacity 0.2s ease;
+  }
+
+  .flip-back {
+    transform: none;
+    opacity: 0;
+  }
+
+  .flip-inner.is-flipped .flip-back {
+    transform: none;
+  }
+
+  .flip-inner.is-flipped .flip-front {
+    opacity: 0;
+  }
+
+  .flip-inner.is-flipped .flip-back {
+    opacity: 1;
   }
 }

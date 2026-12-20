@@ -1,27 +1,20 @@
-const CYBER_FACTS = [
-  {
-    title: 'No real agency takes gift cards or crypto',
-    detail:
-      'Utilities, banks, MARTA, and the IRS never demand instant payment by gift card, wire, or text link.',
-  },
-  {
-    title: 'Caller ID can be spoofed in seconds',
-    detail:
-      'Hang up and call back using the official number on the back of your card or paper bill.',
-  },
-  {
-    title: 'Never read a 6-digit code out loud',
-    detail:
-      'One-time text codes are account keys—real support will never ask you to read one back.',
-  },
-  {
-    title: 'AI can clone a voice from a short clip',
-    detail:
-      'Pick a simple family code word to verify any urgent emergency call.',
-  },
-] as const
+import { useRef } from 'react'
+import { FlipFactCard } from '../components/FlipFactCard'
+import { HeroFactTile, type HeroFactTileHandle } from '../components/HeroFactTile'
+import { STARTER_FACT_IDS } from '../data/cyberFacts'
 
 export function Hero() {
+  const tileRefs = useRef<Array<HeroFactTileHandle | null>>([])
+
+  function flipAnotherFact() {
+    const nextTile = tileRefs.current.find((tile) => tile && !tile.isFlipped())
+    if (nextTile) {
+      nextTile.flipOrDeal()
+      return
+    }
+    tileRefs.current[0]?.flipOrDeal()
+  }
+
   return (
     <section className="hero" id="top">
       <div className="wrap hero-grid">
@@ -59,22 +52,31 @@ export function Hero() {
             <p className="kicker">Cyber Facts to Know</p>
             <h2>Use these before you tap, pay, or call back</h2>
             <ol className="cyber-facts-list">
-              {CYBER_FACTS.map((fact) => (
-                <li key={fact.title}>
-                  <strong>{fact.title}</strong>
-                  <span>{fact.detail}</span>
-                </li>
+              {STARTER_FACT_IDS.map((starterId, index) => (
+                <HeroFactTile
+                  key={starterId}
+                  starterId={starterId}
+                  index={index}
+                  ref={(handle) => {
+                    tileRefs.current[index] = handle
+                  }}
+                />
               ))}
             </ol>
+            <button className="flip-card-control" type="button" onClick={flipAnotherFact}>
+              Flip for another fact ↻
+            </button>
           </article>
-          <article className="card">
-            <p className="kicker">Who this is for</p>
-            <p>
-              Grandparents on the Westside. A barbershop in Edgewood. A church
-              office in Cascade. A family trying to keep Mama off a fake Georgia
-              Power text. A shop owner who just got a fake vendor invoice.
-            </p>
-          </article>
+          <FlipFactCard flipLabel="Flip for a cyber fact" className="info-flip">
+            <article className="card">
+              <p className="kicker">Who this is for</p>
+              <p>
+                Grandparents on the Westside. A barbershop in Edgewood. A church
+                office in Cascade. A family trying to keep Mama off a fake Georgia
+                Power text. A shop owner who just got a fake vendor invoice.
+              </p>
+            </article>
+          </FlipFactCard>
         </div>
       </div>
     </section>
