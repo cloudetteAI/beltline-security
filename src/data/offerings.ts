@@ -175,20 +175,16 @@ export const OFFERINGS: Offering[] = [
   {
     slug: 'consultations',
     kicker: '1-on-1 coaching',
-    title: '1-on-1 Consultations & Personal AI Coaching',
+    title: '1-on-1 Personal Cybersecurity & AI Coaching',
     summary:
-      'Complimentary 30-minute check-in for adults 65+, with optional paid follow-up sessions. Paid 1-on-1 Personal AI & Cyber Coaching is also available, with plain-English help on AI tools, newsbots, and Grok.',
-    priceBadge: 'Free 30-min · $75–$125 coaching',
+      'Paid 1-on-1 personal cybersecurity and AI/Grok coaching for individuals, families, and older adults who want dedicated help. Plain-English sessions in person, by phone, or by video.',
+    priceBadge: '$75–$125 / session',
     truck: { direction: 'rtl', lane: 23, durationMs: 7000 },
     deliverables: [
       {
-        title: 'Free 30-Minute Senior Cyber Check-In',
+        title: 'Personal cybersecurity coaching',
         detail:
-          'Complimentary 30-minute check-in for adults 65+, with optional paid follow-up sessions. A family member can book it.',
-      },
-      {
-        title: 'Paid follow-up sessions',
-        detail: 'More time after the complimentary check-in. Rate confirmed before anything is booked.',
+          'Scam texts, fake AI voices, safe online banking, and password basics — walked through in plain English with a real person.',
       },
       {
         title: 'Personal AI & Grok coaching',
@@ -196,25 +192,31 @@ export const OFFERINGS: Offering[] = [
           '$75–$125 per session. In person, by phone, or by video. What to try, what never to paste, and how to spot AI-written scams.',
       },
       {
-        title: 'Plain-language script',
+        title: 'Help for families and older adults',
         detail:
-          'Scam texts, fake AI voices, safe online banking, and password basics — without the jargon.',
+          'A family member can book a session or sit in. Useful when someone wants dedicated personal help, not a group class.',
+      },
+      {
+        title: 'Plain-language session',
+        detail:
+          'Scam texts, fake AI voices, safe online banking, password basics, newsbots, and Grok — without the jargon.',
       },
     ],
     faqs: [
       {
-        question: 'Who gets the free check-in?',
+        question: 'Who is 1-on-1 coaching for?',
         answer:
-          'Anyone 65 or older, or a family member booking for them. The complimentary check-in is 30 minutes.',
+          'Individuals, families, and older adults who want dedicated personal cybersecurity and AI/Grok help. A family member can book it.',
       },
       {
-        question: 'What if we need more than 30 minutes?',
-        answer: 'Paid follow-up sessions are available. We confirm the rate before booking.',
+        question: 'What does a session cost?',
+        answer:
+          'Paid 1-on-1 Personal Cybersecurity & AI Coaching is $75–$125 per session, confirmed before the time is locked in.',
       },
       {
-        question: 'What does AI coaching cost?',
+        question: 'How does the session happen?',
         answer:
-          'Paid 1-on-1 Personal AI & Cyber Coaching is $75–$125 per session, confirmed before the time is locked in.',
+          'In person in Atlanta, by phone, or by video. We confirm the format and the rate before anything is booked.',
       },
     ],
     ctaLabel: 'Book a 1-on-1',

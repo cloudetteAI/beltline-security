@@ -17,12 +17,18 @@ export function FaqAccordion({ items }: Props) {
             <button
               type="button"
               className="faq-question"
+              id={`faq-question-${index}`}
               aria-expanded={expanded}
+              aria-controls={`faq-answer-${index}`}
               onClick={() => setOpen(expanded ? -1 : index)}
             >
               {item.question}
             </button>
-            {expanded ? <p className="faq-answer">{item.answer}</p> : null}
+            {expanded ? (
+              <p className="faq-answer" id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`}>
+                {item.answer}
+              </p>
+            ) : null}
           </div>
         )
       })}

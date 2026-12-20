@@ -6,7 +6,7 @@ export type MagnifyItem = {
   footer?: string
 }
 
-export type SessionType = 'free-senior' | 'paid-followup' | 'paid-ai'
+export type SessionType = 'paid-coaching'
 
 export type PaymentHandling = 'in-person' | 'online' | 'both' | 'no'
 
@@ -60,7 +60,6 @@ export type BookingRequest = {
   preferredWindow: string
   meetingFormat: MeetingFormat | ''
   concern: string
-  confirmsAge: boolean
 }
 
 export type NetworkJoin = {

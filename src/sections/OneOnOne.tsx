@@ -20,47 +20,49 @@ export function OneOnOne({ onOpen }: Props) {
       <div className="wrap">
         <div className="section-head">
           <p className="kicker">1-on-1 coaching</p>
-          <h2>1-on-1 personal consultations</h2>
+          <h2>1-on-1 personal cybersecurity &amp; AI coaching</h2>
           <p className="section-intro">
-            Book a complimentary 30-minute check-in for adults 65+, with optional
-            paid follow-up sessions, or paid personal AI and cyber coaching — in
+            Paid 1-on-1 personal cybersecurity and AI/Grok coaching for
+            individuals, families, and older adults who want dedicated help — in
             person, by phone, or by video.
           </p>
         </div>
-        <div className="card-grid card-grid-3">
+        <div className="card-grid">
           {sessionCards.map((item) => (
             <FlyerCard key={item.id} item={item} onOpen={onOpen} />
           ))}
+          <FlyerCard item={SCRIPT_PREVIEW} onOpen={onOpen} />
         </div>
         <div className="split" style={{ marginTop: 28 }}>
           <article className="card">
-            <p className="kicker">Ages 65+</p>
-            <h3>Free 30-Minute Senior Cyber Check-In</h3>
+            <p className="kicker">$75–$125 / session</p>
+            <h3>Paid 1-on-1 Personal Cybersecurity &amp; AI Coaching</h3>
             <p>
-              Complimentary 30-minute check-in for adults 65+, with optional paid
-              follow-up sessions. A family member can book it. We walk a
-              plain-language cyber script together.
+              Sit with a real person and walk through scam texts, online banking,
+              passwords, AI tools, newsbots, and Grok in plain English. Useful
+              for individuals, families, and older adults who want dedicated
+              personal help. Rate confirmed before the session is booked.
             </p>
             <div className="section-actions">
               <button className="btn btn-secondary" type="button" onClick={() => onOpen(SCRIPT_PREVIEW)}>
-                View the 30-minute script
+                View what a session covers
               </button>
             </div>
           </article>
           <article className="card">
-            <p className="kicker">$75–$125 / session</p>
-            <h3>Paid 1-on-1 Personal AI &amp; Cyber Coaching</h3>
+            <p className="kicker">Families &amp; older adults</p>
+            <h3>Book it for yourself or someone you love</h3>
             <p>
-              Sit with a real person and walk through AI tools, newsbots, and
-              Grok in plain English. Useful if you want to try the tools without
-              guessing which button is safe. Rate confirmed before the session
-              is booked.
+              A family member can fill out the form, sit in, or book the session
+              for a parent or grandparent. We confirm the $75–$125 rate and
+              whether the session is in person, by phone, or by video before the
+              time is locked in.
             </p>
           </article>
         </div>
         <p className="section-actions">
           <a className="btn" href="#/offerings/consultations">
-            Explore 1-on-1 consultations →
+            Explore 1-on-1 coaching →
           </a>
         </p>
         <BookingForm />

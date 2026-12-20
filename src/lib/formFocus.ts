@@ -9,9 +9,12 @@ export function focusFirstInvalid(form: HTMLFormElement): void {
       target.focus()
       return
     }
-    const field = target.parentElement?.querySelector<HTMLElement>(
-      'input, select, textarea',
-    )
+    const field =
+      target.parentElement?.querySelector<HTMLElement>('input, select, textarea') ??
+      target.closest('fieldset')?.querySelector<HTMLElement>('input, select, textarea') ??
+      target.parentElement?.parentElement?.querySelector<HTMLElement>(
+        'input, select, textarea',
+      )
     field?.focus()
   })
 }

@@ -4,7 +4,7 @@ import { Header } from './components/Header'
 import { MagnifyDialog } from './components/MagnifyDialog'
 import { SkylineStage, type TruckRun } from './components/SkylineStage'
 import { getOffering, type Offering } from './data/offerings'
-import { parseHash } from './lib/route'
+import { homeHref, parseHash } from './lib/route'
 import { OfferingPage } from './pages/OfferingPage'
 import { Cyber101 } from './sections/Cyber101'
 import { Hero } from './sections/Hero'
@@ -19,31 +19,55 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+function jumpToTop() {
+  const html = document.documentElement
+  html.style.scrollBehavior = 'auto'
+  window.scrollTo(0, 0)
+  html.scrollTop = 0
+  document.body.scrollTop = 0
+}
+
 export default function App() {
   const [magnify, setMagnify] = useState<MagnifyItem | null>(null)
   const [route, setRoute] = useState(() => parseHash())
   const [truck, setTruck] = useState<TruckRun | null>(null)
 
   useEffect(() => {
+    window.history.scrollRestoration = 'manual'
+
     function onHashChange() {
-      const next = parseHash()
-      setRoute(next)
-      if (next.name === 'offering') {
-        window.scrollTo(0, 0)
-        setTruck(null)
-        return
-      }
-      if (next.anchor) {
-        window.requestAnimationFrame(() => {
-          document.getElementById(next.anchor)?.scrollIntoView()
-        })
-      }
+      setRoute(parseHash())
     }
 
     window.addEventListener('hashchange', onHashChange)
-    onHashChange()
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
+
+  useEffect(() => {
+    if (route.name === 'offering') {
+      jumpToTop()
+      setTruck(null)
+      const frame = window.requestAnimationFrame(() => {
+        jumpToTop()
+        window.requestAnimationFrame(() => {
+          jumpToTop()
+          document.documentElement.style.scrollBehavior = ''
+        })
+      })
+      return () => window.cancelAnimationFrame(frame)
+    }
+
+    if (route.anchor) {
+      const anchor = route.anchor
+      const frame = window.requestAnimationFrame(() => {
+        document.getElementById(anchor)?.scrollIntoView()
+      })
+      return () => window.cancelAnimationFrame(frame)
+    }
+
+    jumpToTop()
+    document.documentElement.style.scrollBehavior = ''
+  }, [route])
 
   function hoverOffering(offering: Offering) {
     if (prefersReducedMotion()) return
@@ -83,7 +107,7 @@ export default function App() {
                 <article className="card">
                   <h1>Offering not found</h1>
                   <p>
-                    <a href="#services">← Back to all offerings</a>
+                    <a href={homeHref('services')}>← Back to all offerings</a>
                   </p>
                 </article>
               </div>
