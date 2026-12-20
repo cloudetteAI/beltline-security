@@ -27,11 +27,15 @@ export function OfferingPage({ offering }: Props) {
 
       <section className="section offering-hero">
         <div className="wrap">
-          <article className="flyer">
+          <article className="card">
             <p className="kicker">{offering.kicker}</p>
             <h1>{offering.title}</h1>
             <p className="price-badge">{offering.priceBadge}</p>
-            <p className="section-intro">{offering.summary}</p>
+            <p className="section-intro">
+              {offering.slug === 'smb-training'
+                ? 'A structured program built around your Atlanta shop: computers, payments, staff, and the scams that actually hit that kind of work. Tailored to your team size, tools, and workflows—complete the short intake below for a custom proposal.'
+                : offering.summary}
+            </p>
           </article>
         </div>
       </section>
@@ -44,7 +48,7 @@ export function OfferingPage({ offering }: Props) {
           </div>
           <div className="card-grid">
             {offering.deliverables.map((item) => (
-              <article className="flyer" key={item.title}>
+              <article className="card" key={item.title}>
                 <h3>{item.title}</h3>
                 <p>{item.detail}</p>
               </article>
@@ -61,14 +65,14 @@ export function OfferingPage({ offering }: Props) {
               <h2>This month’s staff brief</h2>
             </div>
             <div className="brief-preview">
-              <article className="flyer">
+              <article className="card">
                 <p className="kicker">{SAMPLE_STAFF_BRIEF.newsletterTitle}</p>
                 <h3>{SAMPLE_STAFF_BRIEF.month}</h3>
                 {SAMPLE_STAFF_BRIEF.newsletter.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </article>
-              <article className="flyer">
+              <article className="card">
                 <p className="kicker">{SAMPLE_STAFF_BRIEF.flyerTitle}</p>
                 <ul>
                   {SAMPLE_STAFF_BRIEF.flyerPoints.map((point) => (
@@ -93,8 +97,8 @@ export function OfferingPage({ offering }: Props) {
             </div>
             <div className="card-grid">
               {SCHOOLS.map((school) => (
-                <article className="flyer school-card" key={school.id}>
-                  <p className="kicker">Verified Atlanta training</p>
+                <article className="card school-card" key={school.id}>
+                  <p className="kicker">Local training</p>
                   <h3>{school.name}</h3>
                   <p>{school.detail}</p>
                   <p>
@@ -136,7 +140,7 @@ export function OfferingPage({ offering }: Props) {
             </>
           ) : null}
           {offering.slug === 'atlanta-schools' ? (
-            <article className="flyer">
+            <article className="card">
               <p>
                 Open the official program pages above. Beltline Security does not
                 run those classrooms. If you want neighborhood Cyber 101 + AI

@@ -91,8 +91,8 @@ export function SmbIntakeForm() {
         <p>
           Thank you. Beltline Security will contact {submitted.contactName} to review
           {' '}
-          {submitted.businessName}&apos;s setup and propose a tailored program and cost
-          structure. No price is listed here on purpose — every shop is different.
+          {submitted.businessName}&apos;s setup and send a custom proposal tailored
+          to the team size, tools, and workflows.
         </p>
         <dl>
           <dt>Business</dt>
@@ -153,7 +153,7 @@ export function SmbIntakeForm() {
       <h3>Business training intake</h3>
       <p className="help">
         Tell us about the shop. After we read this, we contact you, look at the setup,
-        and propose a custom program. Prices are not listed on this site.
+        and send a custom proposal tailored to your team size, tools, and workflows.
       </p>
       {Object.keys(errors).length > 0 ? (
         <div className="form-error-summary" role="alert">

@@ -4,15 +4,17 @@ import { WorkshopForm } from '../components/forms/WorkshopForm'
 
 export function Specialists() {
   return (
-    <section className="section section-brick" id="workshops">
+    <section className="section" id="workshops">
       <div className="wrap">
-        <article className="flyer">
-          <p className="kicker">$750–$1,500 flat</p>
+        <article className="card">
+          <p className="kicker">In-person workshops</p>
           <h2>Community &amp; group workshops</h2>
           <p className="section-intro">
-            Turnkey in-person Cyber 101 + AI workshops for churches, HOAs, senior
+            In-person Cyber 101 + AI workshops for churches, HOAs, senior
             centers, salons and barbershops, and neighborhood groups. One flat
-            price covers the room, the plain-English lesson, and the AI piece.
+            price covers the room, the plain-English lesson, and practical AI
+            training. About $750 for a standard session, $750–$1,500 depending
+            on the room.
           </p>
           <div className="pill-row">
             <span className="pill">Churches</span>
@@ -23,7 +25,7 @@ export function Specialists() {
           </div>
         </article>
         <p className="section-actions">
-          <a className="btn btn-pink" href="#/offerings/workshops-specialists">
+          <a className="btn" href="#/offerings/workshops-specialists">
             Explore workshops &amp; specialists →
           </a>
           <a className="btn btn-secondary" href="#/offerings/atlanta-schools">
@@ -32,21 +34,21 @@ export function Specialists() {
         </p>
         <WorkshopForm />
 
-        <article className="flyer" id="specialists" style={{ marginTop: 28 }}>
+        <article className="card" id="specialists" style={{ marginTop: 28 }}>
           <p className="kicker">Certified Beltline Specialists</p>
           <h2>Train, then lead the room</h2>
           <p className="section-intro">
-            Beltline Security trains and certifies Atlanta specialists who sell
-            and lead in-person Cyber 101 + AI workshops, including $750 sessions.
-            This is a self-certified pathway: you learn the material with us,
-            then take it into churches, shops, and neighborhood rooms.
+            Beltline Security trains and certifies Atlanta specialists who lead
+            in-person Cyber 101 + AI workshops, including $750 sessions. You
+            learn the material with us, then take it into churches, shops, and
+            neighborhood rooms.
           </p>
         </article>
 
         <div className="card-grid" style={{ marginTop: 28 }}>
           {SCHOOLS.map((school) => (
-            <article className="flyer school-card" key={school.id}>
-              <p className="kicker">Verified Atlanta training</p>
+            <article className="card school-card" key={school.id}>
+              <p className="kicker">Local training</p>
               <h3>{school.name}</h3>
               <p>{school.detail}</p>
               <p>
@@ -58,7 +60,7 @@ export function Specialists() {
           ))}
         </div>
 
-        <article className="flyer" style={{ marginTop: 28 }}>
+        <article className="card" style={{ marginTop: 28 }}>
           <p className="kicker">Career &amp; job pathways</p>
           <h3>Where this work can lead</h3>
           <div className="card-grid card-grid-3">

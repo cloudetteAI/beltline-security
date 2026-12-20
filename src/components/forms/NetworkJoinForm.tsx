@@ -72,9 +72,8 @@ export function NetworkJoinForm() {
         <p>
           Thanks, {submitted.name}. This registration holds a spot for the
           Beltline Security Personal Cyber Network
-          {plan ? ` at ${plan.price}` : ''}. We do not collect card numbers on
-          this site. When billing is connected, you will get a secure payment
-          link by email.
+          {plan ? ` at ${plan.price}` : ''}. Card numbers are never collected on
+          this site. You will receive a secure payment link by email.
         </p>
         <dl>
           <dt>Name</dt>

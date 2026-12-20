@@ -6,7 +6,7 @@ export function Footer() {
       <div className="wrap footer-grid">
         <div>
           <p className="kicker">Beltline Security</p>
-          <h2 className="footer-title">Stay on the trail. Keep your people safe.</h2>
+          <h2 className="footer-title">Clear guidance for Atlanta homes, shops, and gathering places.</h2>
           <p>
             Practical Cyber 101 and AI help for Atlanta families, elders, shops,
             churches, and neighborhood groups.
@@ -15,8 +15,8 @@ export function Footer() {
         <div>
           <PedestrianBridge />
           <p>
-            Questions start with the forms on this page. Members get a secure
-            payment link by email. We never ask for card numbers on this site.
+            Start with a form on this site. Members receive a secure payment
+            link by email. Card numbers are never collected here.
           </p>
           <p className="photo-credit">Skyline photo: Jami430, CC BY-SA 4.0</p>
         </div>

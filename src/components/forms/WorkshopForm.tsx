@@ -228,7 +228,7 @@ export function WorkshopForm() {
             id="work-details"
             value={values.details}
             onChange={(event) => update('details', event.target.value)}
-            placeholder="Room size, accessibility needs, whether you want the AI piece live on a laptop."
+            placeholder="Room size, accessibility needs, whether you want live AI, newsbot, and Grok practice on a laptop."
           />
         </div>
       </div>

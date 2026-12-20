@@ -14,15 +14,14 @@ export function Services({ onHover, onLeave }: Props) {
           <p className="kicker">Offerings</p>
           <h2>Pick the help that fits</h2>
           <p className="section-intro">
-            Double-click a card, or tap Explore, to open the full page.
+            Open any offering for the full page, pricing, and next step.
           </p>
         </div>
         <div className="card-grid card-grid-3">
-          {OFFERINGS.map((offering, index) => (
+          {OFFERINGS.map((offering) => (
             <OfferingCard
               key={offering.slug}
               offering={offering}
-              tilt={index % 2 === 0 ? -1.1 : 1}
               onHover={onHover}
               onLeave={onLeave}
             />

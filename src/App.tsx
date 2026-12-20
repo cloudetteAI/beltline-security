@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { BrickPattern } from './art/BeltlineArt'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { MagnifyDialog } from './components/MagnifyDialog'
@@ -72,13 +71,7 @@ export default function App() {
         Skip to content
       </a>
       <SkylineStage truck={truck} />
-      <BrickPattern />
       <Header offeringPage={route.name === 'offering'} />
-      <div className="lights" aria-hidden="true">
-        {Array.from({ length: 18 }, (_, index) => (
-          <span key={index} />
-        ))}
-      </div>
       <main id="main">
         {route.name === 'offering' ? (
           offering ? (
@@ -86,7 +79,7 @@ export default function App() {
           ) : (
             <section className="section">
               <div className="wrap">
-                <article className="flyer">
+                <article className="card">
                   <h1>Offering not found</h1>
                   <p>
                     <a href="#services">← Back to all offerings</a>

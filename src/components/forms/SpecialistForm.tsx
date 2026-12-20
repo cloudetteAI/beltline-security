@@ -52,8 +52,8 @@ export function SpecialistForm() {
       <div className="confirm" role="status">
         <h3>You are on the specialist list</h3>
         <p>
-          Thanks, {submitted.name}. Beltline Security trains specialists who sell
-          and lead in-person Cyber 101 + AI workshops, including $750 sessions.
+          Thanks, {submitted.name}. Beltline Security trains specialists who lead
+          in-person Cyber 101 + AI workshops, including $750 sessions.
         </p>
         <dl>
           <dt>Name</dt>
