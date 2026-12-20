@@ -69,8 +69,9 @@ function collectBlockers(): DOMRect[] {
       '.skip-link',
       '.bruv-launcher',
       '.bruv-panel',
-      '.vision-portrait',
+      '.vision-avatar',
       '.vision-quote',
+      '.vision-bar',
     ].join(','),
   )
 
@@ -132,7 +133,7 @@ function placeSparkles(): Sparkle[] {
     }
   }
 
-  const portrait = document.querySelector('.vision-portrait')
+  const portrait = document.querySelector('.vision-avatar')
   if (portrait) {
     const rect = portrait.getBoundingClientRect()
     const y = rect.top + window.scrollY + rect.height / 2
@@ -142,7 +143,7 @@ function placeSparkles(): Sparkle[] {
 
   const blocks = [
     ...document.querySelectorAll(
-      'main .card, main .section-head, main .form-shell, main .ai-callout, main .vision-quote, main .vision-portrait, .site-footer',
+      'main .card, main .section-head, main .form-shell, main .ai-callout, main .vision-quote, main .vision-avatar, main .vision-bar, .site-footer',
     ),
   ]
     .map((node) => {
