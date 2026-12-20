@@ -105,8 +105,9 @@ export function StaffBriefForm() {
     <form ref={formRef} className="form-shell" onSubmit={onSubmit} noValidate>
       <h3>Join Staff Brief Membership</h3>
       <p className="help">
-        Teams up to 25: $99/month or $990/year. Larger teams: $199/month. No card
-        fields on this site.
+        Teams up to 25: $99/month or $990/year. Larger teams: $199/month. Card
+        numbers are never collected on this site; billing uses a secure payment
+        link sent by email.
       </p>
       {Object.keys(errors).length > 0 ? (
         <div className="form-error-summary" role="alert">

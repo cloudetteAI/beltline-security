@@ -35,12 +35,12 @@ export type Offering = {
 export const OFFERINGS: Offering[] = [
   {
     slug: 'smb-training',
-    kicker: 'Primary revenue engine',
+    kicker: 'For businesses',
     title: 'Custom SMB Cybersecurity Training',
     summary:
-      'A structured program built around your Atlanta shop: computers, payments, staff, and the scams that actually hit that kind of work. No listed prices. After intake, Beltline Security reviews the setup and proposes a tailored program and cost.',
+      'A structured program built around your Atlanta shop: computers, payments, staff, and the scams that actually hit that kind of work. Tailored to your team size, tools, and workflows—complete the short intake for a custom proposal.',
     priceBadge: 'Custom pricing',
-    truck: { direction: 'ltr', lane: 42, durationMs: 7200 },
+    truck: { direction: 'ltr', lane: 28, durationMs: 7200 },
     deliverables: [
       {
         title: 'Shop-specific intake',
@@ -60,14 +60,14 @@ export const OFFERINGS: Offering[] = [
       {
         title: 'Tailored program',
         detail:
-          'Beltline Security contacts the business, reviews the setup, and proposes training and cost.',
+          'Beltline Security contacts the business, reviews the setup, and proposes training that fits the team.',
       },
     ],
     faqs: [
       {
-        question: 'Why are SMB training prices not listed?',
+        question: 'How is custom training priced?',
         answer:
-          'Every shop is different. A two-laptop salon and a 20-person office that takes cards need different programs. Intake first, then a proposal.',
+          'Every shop is different. A two-laptop salon and a 20-person office that takes cards need different programs. Complete the short intake, then we send a custom proposal.',
       },
       {
         question: 'What does the intake capture?',
@@ -84,12 +84,12 @@ export const OFFERINGS: Offering[] = [
   },
   {
     slug: 'staff-brief',
-    kicker: 'Monthly staff kit',
+    kicker: 'Monthly team brief',
     title: 'SMB Staff Brief Membership',
     summary:
       'Keep the whole team current. $99/month or $990/year for teams up to 25 staff. Larger teams: $199/month. Each month you get a kit you can forward, print, huddle on, and keep on file.',
     priceBadge: '$99 / month',
-    truck: { direction: 'rtl', lane: 43, durationMs: 6400 },
+    truck: { direction: 'rtl', lane: 29, durationMs: 6400 },
     deliverables: [
       {
         title: 'Monthly Staff Newsletter',
@@ -133,9 +133,9 @@ export const OFFERINGS: Offering[] = [
     kicker: 'Personal membership',
     title: 'Beltline Security Cyber Network',
     summary:
-      'A recurring membership for Atlanta families and residents. Local scam alerts, weekly plain-English cyber and AI news, and an email Q&A line. Gift a Membership for a parent or grandparent.',
+      'A personal membership for Atlanta families and residents. Local scam alerts, weekly plain-English cyber and AI news, and an email Q&A line. Gift a Membership for a parent or grandparent.',
     priceBadge: '$10 / month',
-    truck: { direction: 'ltr', lane: 44, durationMs: 8000 },
+    truck: { direction: 'ltr', lane: 28, durationMs: 8000 },
     deliverables: [
       {
         title: 'Local scam alerts',
@@ -174,21 +174,21 @@ export const OFFERINGS: Offering[] = [
   },
   {
     slug: 'consultations',
-    kicker: 'Real people · real time',
+    kicker: '1-on-1 coaching',
     title: '1-on-1 Consultations & Personal AI Coaching',
     summary:
-      'Book a free 30-minute senior cyber check-in for ages 65+, a paid follow-up, or paid 1-on-1 Personal AI & Cyber Coaching. Plain-English help with AI tools, newsbots, and Grok.',
+      'Complimentary 30-minute check-in for adults 65+, with optional paid follow-up sessions. Paid 1-on-1 Personal AI & Cyber Coaching is also available, with plain-English help on AI tools, newsbots, and Grok.',
     priceBadge: 'Free 30-min · $75–$125 coaching',
-    truck: { direction: 'rtl', lane: 42, durationMs: 7000 },
+    truck: { direction: 'rtl', lane: 29, durationMs: 7000 },
     deliverables: [
       {
         title: 'Free 30-Minute Senior Cyber Check-In',
         detail:
-          'Ages 65+. Strict 30-minute cap. A family member can book it. Paid follow-ups are available if you want more time.',
+          'Complimentary 30-minute check-in for adults 65+, with optional paid follow-up sessions. A family member can book it.',
       },
       {
         title: 'Paid follow-up sessions',
-        detail: 'More time after the free check-in. Rate confirmed before anything is booked.',
+        detail: 'More time after the complimentary check-in. Rate confirmed before anything is booked.',
       },
       {
         title: 'Personal AI & Grok coaching',
@@ -205,7 +205,7 @@ export const OFFERINGS: Offering[] = [
       {
         question: 'Who gets the free check-in?',
         answer:
-          'Anyone 65 or older, or a family member booking for them. It is strictly 30 minutes.',
+          'Anyone 65 or older, or a family member booking for them. The complimentary check-in is 30 minutes.',
       },
       {
         question: 'What if we need more than 30 minutes?',
@@ -221,26 +221,26 @@ export const OFFERINGS: Offering[] = [
   },
   {
     slug: 'workshops-specialists',
-    kicker: 'Rooms & specialists',
+    kicker: 'In-person workshops',
     title: 'Local Cyber Specialists & Community Workshops',
     summary:
-      'Turnkey in-person Cyber 101 + AI workshops for churches, HOAs, senior centers, salons and barbershops, and neighborhood groups. About $750 for a standard session, $750–$1,500 flat depending on the room. Certified Beltline Specialists sell and lead those workshops.',
+      'In-person Cyber 101 + AI workshops for churches, HOAs, senior centers, salons and barbershops, and neighborhood groups. About $750 for a standard session, $750–$1,500 flat depending on the room. Certified Beltline Specialists lead those workshops.',
     priceBadge: '~$750 in-person',
-    truck: { direction: 'ltr', lane: 43, durationMs: 7600 },
+    truck: { direction: 'ltr', lane: 28, durationMs: 7600 },
     deliverables: [
       {
         title: 'In-person Cyber 101 + AI workshop',
         detail:
-          'A turnkey session for a church hall, HOA clubhouse, senior center, salon, barbershop, or neighborhood room.',
+          'A complete session for a church hall, HOA clubhouse, senior center, salon, barbershop, or neighborhood room.',
       },
       {
         title: 'Flat workshop pricing',
         detail: 'About $750 for a standard in-person session. Larger rooms run up to $1,500 flat.',
       },
       {
-        title: 'Self-certified specialist network',
+        title: 'Certified specialist network',
         detail:
-          'Beltline Security trains specialists who sell and lead in-person workshops, including $750 sessions.',
+          'Beltline Security trains specialists who lead in-person workshops, including $750 sessions.',
       },
       {
         title: 'Local delivery',
@@ -261,19 +261,19 @@ export const OFFERINGS: Offering[] = [
       {
         question: 'How does the specialist path work?',
         answer:
-          'You train with Beltline Security, then sell and lead in-person Cyber 101 + AI workshops as a self-certified Beltline Specialist.',
+          'You train with Beltline Security, then lead in-person Cyber 101 + AI workshops as a Certified Beltline Specialist.',
       },
     ],
     ctaLabel: 'Request a workshop',
   },
   {
     slug: 'atlanta-schools',
-    kicker: 'Verified training links',
+    kicker: 'Local training',
     title: 'Verified Atlanta Cybersecurity Schools & Resources',
     summary:
       'If you want a classroom, a certificate, or a degree path, start with these verified Atlanta and Georgia programs: Per Scholas Atlanta, Atlanta Technical College, Kennesaw State University CPE, and the Georgia Cybersecurity Degree Directory.',
     priceBadge: 'Public program links',
-    truck: { direction: 'rtl', lane: 44, durationMs: 6800 },
+    truck: { direction: 'rtl', lane: 29, durationMs: 6800 },
     deliverables: [
       {
         title: 'Per Scholas Atlanta',
@@ -292,7 +292,7 @@ export const OFFERINGS: Offering[] = [
       {
         title: 'Georgia Cybersecurity Degree Directory',
         detail:
-          'A statewide overview, including Georgia Tech and Chattahoochee Technical College pathways.',
+          'A statewide overview, including Georgia Tech and Chattahoochee Technical College programs.',
       },
     ],
     faqs: [

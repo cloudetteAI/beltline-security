@@ -56,7 +56,7 @@ export const SESSION_OPTIONS: Array<{
     title: 'Free 30-Minute Senior Cyber Check-In (65+)',
     badge: 'First check-in free',
     summary:
-      'A friendly 30-minute check-in for anyone 65+, or a family member booking for them. Strict 30-minute cap. Paid follow-ups are available if you want more time.',
+      'Complimentary 30-minute check-in for adults 65+, with optional paid follow-up sessions. A family member can book it.',
   },
   {
     id: 'paid-followup',
@@ -163,7 +163,7 @@ export const CYBER_101_CARDS: MagnifyItem[] = [
     body: [
       'Grok, newsbots, and everyday AI tools now sit next to the same texts, emails, and family group chats as the scams.',
       'You will learn what Grok and newsbots are good for, what they get wrong, what you should never paste into a chatbot, and how to spot AI-written scams and cloned voices.',
-      'Cyber 101 is the front door. AI literacy rides along with it.',
+      'Cyber 101 is the starting point. AI, newsbot, and Grok training is included.',
     ],
     footer: '101 is where everybody starts.',
   },
@@ -217,7 +217,7 @@ export const SCRIPT_PREVIEW: MagnifyItem = {
     'Fake AI voice and grandparent scams: why a familiar voice is no longer proof.',
     'Safe online banking: what your bank will never ask, and how to log in without using a texted link.',
     'Password basics: one strong password per important account, and why writing them down in a safe place can be smarter than reusing "Atlanta123."',
-    'The check-in is strictly 30 minutes. It is a friendly intro, not a sales pitch. If you want more time after that, follow-up sessions are paid.',
+    'The complimentary check-in is 30 minutes. It is a friendly introduction. If you want more time after that, follow-up sessions are paid.',
   ],
   footer: 'Family members can sit in or book the check-in for a loved one.',
 }
@@ -257,7 +257,7 @@ export const CAREER_ROLES = [
   {
     title: 'IT Support',
     detail:
-      'The front door of most tech careers. You help people with devices, accounts, and the everyday problems that turn into security problems.',
+      'A common starting point for tech careers. You help people with devices, accounts, and the everyday problems that turn into security problems.',
   },
   {
     title: 'Security Analyst',

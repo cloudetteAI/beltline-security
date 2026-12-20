@@ -16,41 +16,38 @@ export function OneOnOne({ onOpen }: Props) {
   }))
 
   return (
-    <section className="section section-paper" id="one-on-one">
+    <section className="section" id="one-on-one">
       <div className="wrap">
-        <p className="kicker">Real people · real time</p>
-        <h2>1-on-1 personal consultations</h2>
-        <p className="section-intro">
-          Some folks need a person, not a pamphlet. Book a free 30-minute senior
-          cyber check-in, a paid follow-up, or paid personal AI and cyber
-          coaching — in person, by phone, or by video.
-        </p>
+        <div className="section-head">
+          <p className="kicker">1-on-1 coaching</p>
+          <h2>1-on-1 personal consultations</h2>
+          <p className="section-intro">
+            Book a complimentary 30-minute check-in for adults 65+, with optional
+            paid follow-up sessions, or paid personal AI and cyber coaching — in
+            person, by phone, or by video.
+          </p>
+        </div>
         <div className="card-grid card-grid-3">
-          {sessionCards.map((item, index) => (
-            <FlyerCard
-              key={item.id}
-              item={item}
-              tilt={index === 1 ? 1.2 : -0.8}
-              onOpen={onOpen}
-            />
+          {sessionCards.map((item) => (
+            <FlyerCard key={item.id} item={item} onOpen={onOpen} />
           ))}
         </div>
         <div className="split" style={{ marginTop: 28 }}>
-          <article className="flyer">
+          <article className="card">
             <p className="kicker">Ages 65+</p>
             <h3>Free 30-Minute Senior Cyber Check-In</h3>
             <p>
-              A friendly intro for anyone 65+, or a family member booking for
-              them. Strict 30-minute cap. We walk a plain-language cyber script.
-              Paid follow-ups are available if you want more time.
+              Complimentary 30-minute check-in for adults 65+, with optional paid
+              follow-up sessions. A family member can book it. We walk a
+              plain-language cyber script together.
             </p>
             <div className="section-actions">
               <button className="btn btn-secondary" type="button" onClick={() => onOpen(SCRIPT_PREVIEW)}>
-                Magnify the 30-minute script
+                View the 30-minute script
               </button>
             </div>
           </article>
-          <article className="flyer">
+          <article className="card">
             <p className="kicker">$75–$125 / session</p>
             <h3>Paid 1-on-1 Personal AI &amp; Cyber Coaching</h3>
             <p>

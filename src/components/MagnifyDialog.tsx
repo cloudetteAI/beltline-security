@@ -28,7 +28,7 @@ export function MagnifyDialog({ item, onClose }: Props) {
     >
       {item ? (
         <div className="dialog-inner">
-          <button className="btn btn-secondary dialog-close" type="button" onClick={onClose} aria-label="Close magnified flyer">
+          <button className="btn btn-secondary dialog-close" type="button" onClick={onClose} aria-label="Close details">
             ×
           </button>
           <p className="kicker">{item.kicker}</p>

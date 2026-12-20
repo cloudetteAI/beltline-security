@@ -76,8 +76,8 @@ export function BookingForm() {
         <h3>Call request received</h3>
         <p>
           We have the request for {submitted.personName}. Beltline Security will call
-          the number below to confirm the day and time. The free senior check-in
-          stays strictly 30 minutes.
+          the number below to confirm the day and time. The complimentary senior
+          check-in is 30 minutes.
         </p>
         <dl>
           <dt>Session</dt>
