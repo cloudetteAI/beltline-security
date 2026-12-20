@@ -1,4 +1,3 @@
-import { AtriumBanner } from '../art/MarquisArt'
 import { SCHOOLS } from '../data/content'
 import { SAMPLE_STAFF_BRIEF, type Offering } from '../data/offerings'
 import { FaqAccordion } from '../components/FaqAccordion'
@@ -29,9 +28,6 @@ export function OfferingPage({ offering }: Props) {
 
       <section className="section offering-hero">
         <div className="wrap">
-          <div className="atrium-banner">
-            <AtriumBanner />
-          </div>
           <article className="card">
             <p className="kicker">{offering.kicker}</p>
             <h1>{offering.title}</h1>
@@ -124,7 +120,7 @@ export function OfferingPage({ offering }: Props) {
             <p className="kicker">Questions</p>
             <h2>FAQ</h2>
           </div>
-          <FaqAccordion items={offering.faqs} />
+          <FaqAccordion key={offering.slug} items={offering.faqs} />
         </div>
       </section>
 

@@ -1,3 +1,14 @@
+export function revealConfirm(): void {
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>('.confirm')?.scrollIntoView({
+        block: 'start',
+        behavior: 'smooth',
+      })
+    })
+  })
+}
+
 export function focusFirstInvalid(form: HTMLFormElement): void {
   window.requestAnimationFrame(() => {
     const target =

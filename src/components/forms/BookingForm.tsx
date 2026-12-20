@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { SESSION_OPTIONS } from '../../data/content'
-import { focusFirstInvalid } from '../../lib/formFocus'
+import { focusFirstInvalid, revealConfirm } from '../../lib/formFocus'
 import { saveSubmission, STORAGE_KEYS } from '../../lib/storage'
 import { formatPhone, isEmail, isPhone, requiredText } from '../../lib/validation'
 import type { BookingRequest, FieldErrors, MeetingFormat } from '../../types'
@@ -62,6 +62,7 @@ export function BookingForm() {
     const payload = { ...values, phone: formatPhone(values.phone) }
     saveSubmission(STORAGE_KEYS.booking, payload)
     setSubmitted(payload)
+    revealConfirm()
   }
 
   if (submitted) {

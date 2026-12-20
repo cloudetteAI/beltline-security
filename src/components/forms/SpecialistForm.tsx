@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { NEIGHBORHOODS } from '../../data/content'
-import { focusFirstInvalid } from '../../lib/formFocus'
+import { focusFirstInvalid, revealConfirm } from '../../lib/formFocus'
 import { saveSubmission, STORAGE_KEYS } from '../../lib/storage'
 import { formatPhone, isEmail, isPhone, requiredText } from '../../lib/validation'
 import type { FieldErrors, SpecialistApplication } from '../../types'
@@ -45,6 +45,7 @@ export function SpecialistForm() {
     const payload = { ...values, phone: formatPhone(values.phone) }
     saveSubmission(STORAGE_KEYS.specialist, payload)
     setSubmitted(payload)
+    revealConfirm()
   }
 
   if (submitted) {

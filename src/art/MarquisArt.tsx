@@ -33,7 +33,7 @@ export function TrailMark({ className, title = 'Beltline Security vinyl mark' }:
 
 export function MarquisDuskPoster({
   className,
-  title = 'Illustrated Atlanta Marriott Marquis in the downtown dusk skyline',
+  title = 'Illustrated Atlanta dusk skyline',
 }: ArtProps) {
   const windows = []
   for (let row = 0; row < TOWER_ROWS; row += 1) {
@@ -237,7 +237,7 @@ export function MarquisDuskPoster({
 
 export function MarquisAtrium({
   className,
-  title = 'Illustrated Marriott Marquis ribbed atrium',
+  title = 'Illustrated ribbed atrium atmosphere',
 }: ArtProps) {
   const rings = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
   return (
@@ -331,144 +331,6 @@ export function MarquisAtrium({
         strokeWidth="4"
         opacity="0.35"
       />
-    </svg>
-  )
-}
-
-export function MarquisPosterCard({
-  className,
-  title = 'Atlanta Marriott Marquis dusk poster',
-}: ArtProps) {
-  const windows = []
-  for (let row = 0; row < 16; row += 1) {
-    const t = row / 15
-    const bulge = Math.sin(t * Math.PI) * 18
-    const y = 58 + row * 9.2
-    for (let col = 0; col < 7; col += 1) {
-      windows.push(
-        <rect
-          key={`${row}-${col}`}
-          x={292 - bulge + col * 11}
-          y={y}
-          width="7"
-          height="6.2"
-          rx="0.8"
-          fill={((row + col) % 4 === 0 ? '#FBF4E6' : '#F7B538')}
-          opacity="0.92"
-        />,
-      )
-    }
-  }
-
-  return (
-    <svg className={className} viewBox="0 0 640 360" role="img" aria-label={title}>
-      <defs>
-        <linearGradient id="card-sky" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#2B1342" />
-          <stop offset="48%" stopColor="#6E1836" />
-          <stop offset="78%" stopColor="#E0527B" />
-          <stop offset="100%" stopColor="#F7B538" />
-        </linearGradient>
-      </defs>
-      <rect width="640" height="360" fill="url(#card-sky)" />
-      <circle cx="498" cy="214" r="52" fill="#F7B538" />
-      <circle cx="498" cy="214" r="28" fill="#FBF4E6" opacity="0.85" />
-      <g fill="none" stroke="#FBF4E6" opacity="0.3">
-        <ellipse cx="118" cy="78" rx="92" ry="28" />
-        <ellipse cx="118" cy="78" rx="64" ry="19" />
-        <ellipse cx="118" cy="78" rx="36" ry="11" />
-      </g>
-      <g fill="none" stroke="#19A7A5" opacity="0.45">
-        <path d="M0 128c90-28 160 10 250-16 80-24 150 8 240-12" strokeWidth="2" />
-        <path d="M0 150c100-22 170 12 260-10 86-20 156 10 250-8" strokeWidth="1.5" />
-      </g>
-      <g fill="#241038">
-        <rect x="36" y="188" width="42" height="92" />
-        <rect x="86" y="164" width="34" height="116" />
-        <rect x="128" y="206" width="50" height="74" />
-        <rect x="188" y="176" width="30" height="104" />
-        <rect x="500" y="182" width="38" height="98" />
-        <rect x="548" y="200" width="54" height="80" />
-      </g>
-      <path d="M214 280 L268 198 L430 198 L492 280 Z" fill="#3A1024" />
-      <path d="M236 280 L282 210 L416 210 L466 280 Z" fill="#6E1836" />
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((fin) => (
-        <path
-          key={fin}
-          d={`M${248 + fin * 24} 280 L${262 + fin * 20} 214 L${270 + fin * 20} 214 L${256 + fin * 24} 280 Z`}
-          fill={fin % 2 ? '#8C2344' : '#4E1128'}
-        />
-      ))}
-      <path
-        d="M286 198
-           C262 154 256 118 272 82
-           C282 56 300 38 326 30
-           L372 30
-           C398 38 416 56 426 82
-           C442 118 436 154 412 198
-           Z"
-        fill="#4E1128"
-      />
-      <path
-        d="M300 198
-           C280 156 276 122 290 90
-           C298 68 312 52 332 46
-           L366 46
-           C386 52 400 68 408 90
-           C422 122 418 156 398 198
-           Z"
-        fill="#2B1342"
-      />
-      <g>{windows}</g>
-      <rect x="328" y="18" width="42" height="14" rx="2" fill="#F7B538" />
-      <path
-        d="M286 198 C262 154 256 118 272 82 C282 56 300 38 326 30"
-        fill="none"
-        stroke="#E0527B"
-        strokeWidth="2.4"
-      />
-      <path
-        d="M412 198 C436 154 442 118 426 82 C416 56 398 38 372 30"
-        fill="none"
-        stroke="#19A7A5"
-        strokeWidth="2"
-      />
-      <rect x="0" y="280" width="640" height="80" fill="#2B1342" />
-    </svg>
-  )
-}
-
-export function AtriumBanner({
-  className,
-  title = 'Marriott Marquis atrium banner',
-}: ArtProps) {
-  return (
-    <svg className={className} viewBox="0 0 1120 220" role="img" aria-label={title}>
-      <defs>
-        <linearGradient id="banner-void" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0%" stopColor="#2B1342" />
-          <stop offset="45%" stopColor="#4E1128" />
-          <stop offset="100%" stopColor="#6E1836" />
-        </linearGradient>
-      </defs>
-      <rect width="1120" height="220" fill="url(#banner-void)" />
-      <ellipse cx="560" cy="18" rx="160" ry="28" fill="#F7B538" opacity="0.55" />
-      {[0, 1, 2, 3, 4].map((ring) => (
-        <ellipse
-          key={ring}
-          cx="560"
-          cy={48 + ring * 34}
-          rx={420 - ring * 48}
-          ry={18}
-          fill="none"
-          stroke={ring % 2 ? '#8C2344' : '#E0527B'}
-          strokeWidth="8"
-          opacity="0.85"
-        />
-      ))}
-      <rect x="250" y="12" width="10" height="200" rx="5" fill="#F7B538" opacity="0.85" />
-      <rect x="860" y="12" width="10" height="200" rx="5" fill="#F7B538" opacity="0.85" />
-      <rect x="554" y="8" width="12" height="206" rx="6" fill="#FBF4E6" opacity="0.9" />
     </svg>
   )
 }
