@@ -16,9 +16,9 @@ export function OneOnOne({ onOpen }: Props) {
   }))
 
   return (
-    <section className="section" id="one-on-one">
+    <section className="section dusk-band" id="one-on-one">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head section-head-open">
           <p className="kicker">1-on-1 coaching</p>
           <h2>1-on-1 personal cybersecurity &amp; AI coaching</h2>
           <p className="section-intro">

@@ -8,9 +8,9 @@ type Props = {
 
 export function Cyber101({ onOpen }: Props) {
   return (
-    <section className="section" id="cyber-101">
+    <section className="section dusk-band" id="cyber-101">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head section-head-open">
           <p className="kicker">Start here</p>
           <h2>Cyber 101 for everyday Atlanta</h2>
           <p className="section-intro">

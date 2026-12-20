@@ -25,9 +25,10 @@ type Props = {
   layoutKey: string
 }
 
-const HIT = 36
+const HIT = 40
 const EDGE = 8
 const TONES: SparkleTone[] = ['amber', 'peach', 'cream']
+const MAX_SPARKLES = 34
 
 function pageHeight() {
   return Math.max(
@@ -72,6 +73,17 @@ function collectBlockers(): DOMRect[] {
       '.vision-avatar',
       '.vision-quote',
       '.vision-bar',
+      '.hero-stage',
+      '.flagship-stage',
+      '.loop-track',
+      '.loop-controls',
+      '.loop-panel',
+      '.pill-rail',
+      '.home-page h1',
+      '.home-page h2',
+      '.home-page h3',
+      '.home-page p',
+      '.home-page li',
     ].join(','),
   )
 
@@ -106,10 +118,10 @@ function makeSparkle(id: string, x: number, y: number, index: number): Sparkle {
     id,
     x,
     y,
-    size: 11 + (index % 3) * 2,
+    size: 20 + (index % 3) * 3,
     tone: TONES[index % TONES.length],
-    delay: (index * 0.37) % 2.4,
-    duration: 2.6 + (index % 4) * 0.35,
+    delay: (index * 0.29) % 2.2,
+    duration: 1.8 + (index % 5) * 0.28,
   }
 }
 
@@ -125,12 +137,26 @@ function placeSparkles(): Sparkle[] {
   if (gutter >= HIT / 2 + EDGE) {
     const leftX = Math.max(HIT / 2 + EDGE, gutter / 2)
     const rightX = width - leftX
-    const steps = Math.max(6, Math.floor(height / 280))
+    const steps = Math.max(10, Math.floor(height / 168))
     for (let index = 0; index < steps; index += 1) {
-      const y = 120 + ((height - 220) * index) / Math.max(1, steps - 1)
+      const y = 108 + ((height - 200) * index) / Math.max(1, steps - 1)
       candidates.push({ x: leftX, y })
-      candidates.push({ x: rightX, y: y + 36 })
+      candidates.push({ x: rightX, y: y + 28 })
+      if (gutter >= HIT + 18) {
+        candidates.push({ x: Math.max(HIT / 2 + EDGE, leftX - 10), y: y + 84 })
+        candidates.push({ x: Math.min(width - HIT / 2 - EDGE, rightX + 10), y: y + 112 })
+      }
     }
+  }
+
+  const header = document.querySelector('.site-header')
+  const headerBottom = header ? header.getBoundingClientRect().bottom + window.scrollY : 88
+  const skyY = headerBottom + 28
+  candidates.push({ x: Math.max(HIT / 2 + 12, 22), y: skyY })
+  candidates.push({ x: width - Math.max(HIT / 2 + 12, 22), y: skyY + 10 })
+  if (width >= 720) {
+    candidates.push({ x: width * 0.08, y: skyY + 36 })
+    candidates.push({ x: width * 0.92, y: skyY + 18 })
   }
 
   const portrait = document.querySelector('.vision-avatar')
@@ -143,7 +169,18 @@ function placeSparkles(): Sparkle[] {
 
   const blocks = [
     ...document.querySelectorAll(
-      'main .card, main .section-head, main .form-shell, main .ai-callout, main .vision-quote, main .vision-avatar, main .vision-bar, .site-footer',
+      [
+        'main .card',
+        'main .section-head',
+        'main .form-shell',
+        'main .ai-callout',
+        'main .vision-bar',
+        'main .hero-stage',
+        'main .flagship-stage',
+        'main .loop-panel',
+        'main .loop-track',
+        '.site-footer',
+      ].join(','),
     ),
   ]
     .map((node) => {
@@ -160,13 +197,14 @@ function placeSparkles(): Sparkle[] {
     const gapTop = blocks[index].bottom
     const gapBottom = blocks[index + 1].top
     const gap = gapBottom - gapTop
-    if (gap < HIT + 10) continue
+    if (gap < HIT + 8) continue
     const y = gapTop + gap / 2
-    candidates.push({ x: Math.max(HIT / 2 + 12, 28), y })
-    candidates.push({ x: width - Math.max(HIT / 2 + 12, 28), y })
+    candidates.push({ x: Math.max(HIT / 2 + 12, 24), y })
+    candidates.push({ x: width - Math.max(HIT / 2 + 12, 24), y })
     if (width >= 720) {
-      candidates.push({ x: width * 0.18, y })
-      candidates.push({ x: width * 0.82, y })
+      candidates.push({ x: width * 0.16, y })
+      candidates.push({ x: width * 0.84, y })
+      candidates.push({ x: width * 0.5, y })
     }
   }
 
@@ -174,13 +212,13 @@ function placeSparkles(): Sparkle[] {
   candidates.forEach((candidate, index) => {
     if (!isSafeSpot(candidate.x, candidate.y, blockers, width, height)) return
     const tooClose = placed.some(
-      (sparkle) => Math.hypot(sparkle.x - candidate.x, sparkle.y - candidate.y) < 72,
+      (sparkle) => Math.hypot(sparkle.x - candidate.x, sparkle.y - candidate.y) < 58,
     )
     if (tooClose) return
     placed.push(makeSparkle(`sparkle-${placed.length + 1}`, candidate.x, candidate.y, index))
   })
 
-  return placed.slice(0, 16)
+  return placed.slice(0, MAX_SPARKLES)
 }
 
 function clampPopover(anchor: DOMRect, popHeight: number): PopoverBox {
@@ -199,16 +237,35 @@ function clampPopover(anchor: DOMRect, popHeight: number): PopoverBox {
   return { left, top, width }
 }
 
-function StarGlyph({ size, tone }: { size: number; tone: SparkleTone }) {
+function StarGlyph({ size, tone, id }: { size: number; tone: SparkleTone; id: string }) {
+  const glowId = `sparkle-glow-${id}`
+  const coreId = `sparkle-core-${id}`
   return (
     <svg
       className={`sparkle-star sparkle-star-${tone}`}
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="0 0 32 32"
       aria-hidden="true"
     >
-      <path d="M12 1.4 13.7 9.1 21.6 12 13.7 14.9 12 22.6 10.3 14.9 2.4 12 10.3 9.1 Z" />
+      <defs>
+        <radialGradient id={glowId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#FFE7A3" stopOpacity="0.95" />
+          <stop offset="42%" stopColor="#F7B538" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#F3C98A" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={coreId} cx="50%" cy="46%" r="58%">
+          <stop offset="0%" stopColor="#FFF8E4" />
+          <stop offset="48%" stopColor="#F7B538" />
+          <stop offset="100%" stopColor="#E09A18" />
+        </radialGradient>
+      </defs>
+      <circle className="sparkle-halo" cx="16" cy="16" r="15" fill={`url(#${glowId})`} />
+      <path
+        fill={`url(#${coreId})`}
+        d="M16 1.1 18.15 13.15 30.9 16 18.15 18.85 16 30.9 13.85 18.85 1.1 16 13.85 13.15 Z"
+      />
+      <circle cx="16" cy="16" r="2.3" fill="#FFF8E8" />
     </svg>
   )
 }
@@ -393,7 +450,7 @@ export function SparkleField({ layoutKey }: Props) {
             }}
             onClick={() => openSparkle(sparkle.id, true)}
           >
-            <StarGlyph size={sparkle.size} tone={sparkle.tone} />
+            <StarGlyph size={sparkle.size} tone={sparkle.tone} id={sparkle.id} />
           </button>
         ))}
       </div>
