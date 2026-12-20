@@ -10,9 +10,9 @@ type Props = {
 
 export function Smb({ onOpen }: Props) {
   return (
-    <section className="section" id="smb">
+    <section className="section dusk-band dusk-band-teal" id="smb">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head section-head-open">
           <p className="kicker">For businesses</p>
           <h2>Custom SMB cybersecurity training</h2>
           <p className="section-intro">
@@ -37,7 +37,7 @@ export function Smb({ onOpen }: Props) {
         <SmbIntakeForm />
 
         <div className="membership-block" id="staff-brief">
-          <div className="section-head">
+          <div className="section-head section-head-open">
             <p className="kicker">Monthly team brief</p>
             <h2>Keep the whole team current for $99/month</h2>
             <p className="section-intro">

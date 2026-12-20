@@ -100,7 +100,7 @@ export default function App() {
       </a>
       <SkylineStage truck={truck} />
       <Header offeringPage={route.name === 'offering'} />
-      <main id="main">
+      <main id="main" className={route.name === 'offering' ? undefined : 'home-page'}>
         {route.name === 'offering' ? (
           offering ? (
             <OfferingPage offering={offering} />

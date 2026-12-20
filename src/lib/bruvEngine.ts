@@ -162,7 +162,7 @@ const INTENTS: Intent[] = [
       'membership',
     ],
     reply: () => ({
-      text: 'Here is the simple fit. Households and older adults often start with Cyber 101, then 1-on-1 coaching at $75–$125 per session or the Cyber Network at $10/month or $99/year. Shops that want a custom program start with SMB training and a short intake. Teams that want a monthly kit use Staff Brief at $99/month or $990/year for up to 25 staff, or $199/month for larger teams. Churches, HOAs, and neighborhood groups can book an in-person workshop for about $750.',
+      text: 'Here is the simple fit. Start with Personal Cybersecurity at $10/month or $99/year: Cyber Network membership plus personal cyber education and training for your family and business. Households and older adults can also book 1-on-1 coaching at $75–$125 per session. Shops that want a custom program start with SMB training and a short intake. Teams that want a monthly kit use Staff Brief at $99/month or $990/year for up to 25 staff, or $199/month for larger teams. Churches, HOAs, and neighborhood groups can book an in-person workshop for about $750.',
       links: [
         { href: '#services', label: 'See all offerings' },
         { href: offeringHref('consultations'), label: '1-on-1 coaching' },
@@ -191,8 +191,8 @@ const INTENTS: Intent[] = [
     id: 'network',
     terms: ['cyber network', '$10', '10/month', '10 a month', 'gift a membership', 'personal membership'],
     reply: () => ({
-      text: 'The Beltline Security Cyber Network is $10/month or $99/year. Members get local scam alerts, weekly plain-English cyber and AI updates, and an email Q&A line. Adult children can gift a membership for a parent or grandparent.',
-      links: [{ href: offeringHref('cyber-network'), label: 'Open the Cyber Network' }],
+      text: 'Personal Cybersecurity is $10/month or $99/year. It includes the Beltline Security Cyber Network plus personal cyber education and training to protect your family and business: local scam alerts, weekly plain-English cyber and AI updates, and an email Q&A line. Adult children can gift a membership for a parent or grandparent.',
+      links: [{ href: offeringHref('cyber-network'), label: 'Open Personal Cybersecurity' }],
     }),
   },
   {

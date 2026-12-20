@@ -131,9 +131,9 @@ export const OFFERINGS: Offering[] = [
   {
     slug: 'cyber-network',
     kicker: 'Personal membership',
-    title: 'Beltline Security Cyber Network',
+    title: 'Personal Cybersecurity',
     summary:
-      'A personal membership for Atlanta families and residents. Local scam alerts, weekly plain-English cyber and AI news, and an email Q&A line. Gift a Membership for a parent or grandparent.',
+      'Beltline Security Cyber Network plus personal cyber education and training to protect your family and business. Local scam alerts, weekly plain-English cyber and AI news, and an email Q&A line. Gift a Membership for a parent or grandparent. $10/month or $99/year.',
     priceBadge: '$10 / month',
     truck: { direction: 'ltr', lane: 34, durationMs: 8000 },
     deliverables: [

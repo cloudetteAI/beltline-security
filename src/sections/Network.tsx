@@ -2,13 +2,14 @@ import { NetworkJoinForm } from '../components/forms/NetworkJoinForm'
 
 export function Network() {
   return (
-    <section className="section" id="network">
+    <section className="section dusk-band dusk-band-maroon" id="network">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head section-head-open">
           <p className="kicker">Personal membership</p>
-          <h2>Beltline Security Personal Cyber Network</h2>
+          <h2>Join Personal Cybersecurity for $10/month</h2>
           <p className="section-intro">
-            A personal membership for Atlanta families and residents. Local scam
+            Beltline Security Cyber Network plus personal cyber education and
+            training for Atlanta families and local businesses. Local scam
             alerts, weekly plain-English cyber and AI news updates, and an email
             Q&amp;A line. Gift a Membership when you are buying it for a parent or
             grandparent.
@@ -33,7 +34,7 @@ export function Network() {
         </div>
         <p className="section-actions">
           <a className="btn" href="#/offerings/cyber-network">
-            Explore the Cyber Network →
+            Open Personal Cybersecurity →
           </a>
         </p>
         <NetworkJoinForm />

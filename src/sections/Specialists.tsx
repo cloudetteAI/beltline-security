@@ -4,9 +4,9 @@ import { WorkshopForm } from '../components/forms/WorkshopForm'
 
 export function Specialists() {
   return (
-    <section className="section" id="workshops">
+    <section className="section dusk-band" id="workshops">
       <div className="wrap">
-        <article className="card">
+        <article className="sculpt-panel">
           <p className="kicker">In-person workshops</p>
           <h2>Community &amp; group workshops</h2>
           <p className="section-intro">
