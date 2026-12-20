@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { BruvChat } from './components/BruvChat'
 import { MagnifyDialog } from './components/MagnifyDialog'
 import { SkylineStage, type TruckRun } from './components/SkylineStage'
+import { SparkleField } from './components/SparkleField'
 import { getOffering, type Offering } from './data/offerings'
 import { homeHref, parseHash } from './lib/route'
 import { OfferingPage } from './pages/OfferingPage'
@@ -13,6 +15,7 @@ import { OneOnOne } from './sections/OneOnOne'
 import { Services } from './sections/Services'
 import { Smb } from './sections/Smb'
 import { Specialists } from './sections/Specialists'
+import { Vision } from './sections/Vision'
 import type { MagnifyItem } from './types'
 
 function prefersReducedMotion() {
@@ -115,6 +118,7 @@ export default function App() {
           )
         ) : (
           <>
+            <Vision />
             <Hero />
             <Services onHover={hoverOffering} onLeave={leaveOffering} />
             <Cyber101 onOpen={setMagnify} />
@@ -126,6 +130,10 @@ export default function App() {
         )}
       </main>
       <Footer />
+      <SparkleField
+        layoutKey={route.name === 'offering' ? `offering:${route.slug}` : `home:${route.anchor ?? 'top'}`}
+      />
+      <BruvChat />
       <MagnifyDialog item={magnify} onClose={() => setMagnify(null)} />
     </>
   )

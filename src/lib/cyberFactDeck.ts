@@ -26,12 +26,22 @@ function refillDeck() {
   }
 }
 
-export function drawCyberFact(): CyberFact {
+export function drawCyberFact(preferredTopic?: CyberFact['topic']): CyberFact {
   if (remaining.length === 0) refillDeck()
+  if (preferredTopic) {
+    const matchIndex = remaining.findIndex((fact) => fact.topic === preferredTopic)
+    if (matchIndex >= 0) {
+      const [fact] = remaining.splice(matchIndex, 1)
+      if (fact) {
+        lastDrawnId = fact.id
+        return fact
+      }
+    }
+  }
   const fact = remaining.shift()
   if (!fact) {
     refillDeck()
-    return drawCyberFact()
+    return drawCyberFact(preferredTopic)
   }
   lastDrawnId = fact.id
   return fact
