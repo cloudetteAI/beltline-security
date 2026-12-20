@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Beltline Security">
-  <rect width="64" height="64" rx="8" fill="#111214"/>
-  <path d="M6 46c10-18 18-10 26-22 6-8 14-10 26-6" fill="none" stroke="#f5b82e" stroke-width="4" stroke-linecap="round"/>
-  <path d="M8 52h48" stroke="#c24b32" stroke-width="3"/>
-  <text x="32" y="30" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="18" fill="#fbf8f1">B</text>
+  <rect width="64" height="64" rx="12" fill="#2B1342"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#F7B538" stroke-width="3"/>
+  <circle cx="32" cy="32" r="16" fill="none" stroke="#E0527B" stroke-width="2"/>
+  <circle cx="32" cy="32" r="6" fill="#F7B538"/>
+  <path d="M18 44c8-12 12-6 18-16 4-6 8-8 14-6" fill="none" stroke="#FBF4E6" stroke-width="2.4" stroke-linecap="round"/>
 </svg>

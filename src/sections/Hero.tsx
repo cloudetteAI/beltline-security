@@ -1,4 +1,4 @@
-import { KrogTunnel } from '../art/BeltlineArt'
+import { MarquisPosterCard } from '../art/MarquisArt'
 
 export function Hero() {
   return (
@@ -35,8 +35,8 @@ export function Hero() {
         </article>
         <div className="hero-side">
           <figure className="mural-card">
-            <KrogTunnel />
-            <figcaption>Krog Street Tunnel · Atlanta BeltLine</figcaption>
+            <MarquisPosterCard />
+            <figcaption>Atlanta Marriott Marquis · downtown dusk</figcaption>
           </figure>
           <article className="card">
             <p className="kicker">Who this is for</p>
